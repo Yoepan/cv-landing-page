@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Katalog demo perlengkapan rumah Ruang Rapi, proyek Digital Skill Fair 56.0 oleh Evan Adhimas.">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Ruang Rapi — Katalog Perlengkapan Rumah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #25271e;
+      --muted: #605e52;
+      --paper: #f8f5ed;
+      --white: #fffcf6;
+      --line: #ded8cb;
+      --green: #354632;
+      --sage: #e1e6d6;
+      --clay: #a24935;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --serif: "Playfair Display", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); }
+    img { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--clay);
+      outline-offset: 4px;
+    }
+    button { cursor: pointer; }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(1184px, calc(100% - 56px)); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-inner, .footer-inner {
+      min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.18rem; text-decoration: none; }
+    .brand-mark {
+      display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50% 50% 8% 8%;
+      background: var(--green); color: white; font-family: var(--serif); font-size: 1.13rem;
+    }
+    .return { min-height: 44px; display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; text-decoration: none; font-weight: 700; }
+    .return:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 1fr; min-height: 360px;
+      margin-block: 28px 42px; overflow: hidden; background: #ebe2d0; border-radius: 20px;
+    }
+    .hero-copy { align-self: center; padding: 38px clamp(24px, 5vw, 64px); }
+    .hero-label { margin-bottom: 13px; color: var(--clay); font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2 { font: 700 1.9rem/1.08 var(--serif); letter-spacing: -.036em; }
+    h1 { max-width: 12ch; font-size: clamp(2.5rem, 5vw, 4.75rem); }
+    .hero-copy > p:last-of-type { max-width: 38ch; margin-block: 17px 22px; color: var(--muted); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      gap: 9px; padding: 9px 17px; border: 1px solid transparent; border-radius: 8px;
+      background: var(--green); color: #fff; text-decoration: none; font-size: .9rem; font-weight: 700;
+    }
+    .button:hover { background: #263623; }
+    .button.secondary { border-color: var(--line); background: var(--white); color: var(--green); }
+    .button.secondary:hover { background: var(--sage); }
+    .hero-visual {
+      position: relative; min-height: 250px; isolation: isolate; overflow: hidden;
+      background: linear-gradient(135deg, #cbd0ad, #e1dfba 70%);
+    }
+    .hero-visual::before {
+      content: ""; position: absolute; z-index: -1; width: 64%; height: 88%;
+      left: 18%; bottom: -4%; border-radius: 48% 48% 0 0; background: #eeeed8;
+    }
+    .hero-visual::after {
+      content: ""; position: absolute; inset: 79% 0 0; z-index: -1;
+      background: #a6a880; border-radius: 52% 50% 0 0;
+    }
+    .hero-visual img { position: absolute; object-fit: contain; filter: drop-shadow(10px 14px 6px #403a353c); }
+    .hero-lamp { width: 73%; height: 85%; right: 9%; bottom: 8%; }
+    .hero-pot { width: 45%; height: 49%; left: 3%; bottom: 4%; }
+    #produk { scroll-margin-top: 22px; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+    .section-top h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .search {
+      width: min(100%, 350px); min-height: 46px; padding: 10px 13px;
+      border: 1px solid #bbb6a8; color: var(--ink); border-radius: 8px; background: var(--white);
+    }
+    .field { width: min(100%, 350px); display: grid; gap: 5px; font-size: .86rem; font-weight: 700; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+    .chip {
+      min-height: 42px; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid #c6c2b4; background: transparent; color: var(--green); font-size: .88rem; font-weight: 700;
+    }
+    .chip:hover { background: var(--sage); }
+    .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: white; }
+    .results-status { min-height: 27px; margin-block: 14px 9px; color: var(--muted); font-size: .89rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--white); }
+    .product-photo { display: grid; place-items: center; aspect-ratio: 16 / 10; background: #eee7da; }
+    .card:nth-child(3n + 2) .product-photo { background: #e5e8d8; }
+    .card:nth-child(3n + 3) .product-photo { background: #f2e2d7; }
+    .product-photo img { width: 78%; height: 92%; object-fit: contain; }
+    .photo-missing { color: var(--muted); font-size: .8rem; }
+    .card-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 16px; }
+    .category { color: var(--clay); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .card h3 { margin-block: 4px 7px; font-size: 1.04rem; line-height: 1.3; }
+    .price { margin-bottom: 13px; color: var(--green); font-weight: 700; }
+    .card .button { width: 100%; margin-top: auto; }
+    .card .button:disabled { background: #e5e2d9; color: #56534a; cursor: default; }
+    .notice { padding: 25px; border: 1px dashed #bdb7a9; border-radius: 12px; background: var(--white); }
+    .notice p { margin-block: 7px 12px; color: var(--muted); }
+    .more { display: flex; justify-content: center; margin-top: 18px; }
+    .site-footer { margin-top: 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .site-footer p { padding-block: 11px; }
+    .site-footer a { font-weight: 700; }
+    .site-footer a:hover { text-decoration-thickness: 2px; }
+    dialog { width: min(100% - 28px, 465px); padding: 25px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); color: var(--ink); }
+    dialog::backdrop { background: #22281bcc; }
+    dialog h2 { margin-bottom: 10px; }
+    .message { margin-block: 15px; padding: 13px; border-radius: 8px; background: var(--sage); overflow-wrap: anywhere; }
+    .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 780px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .header-inner { min-height: 62px; }
+      .hero { grid-template-columns: 1fr; margin-block: 16px 30px; }
+      .hero-copy { padding: 28px 22px; }
+      .hero-visual { min-height: 192px; }
+      .section-top { display: grid; align-items: start; gap: 13px; }
+      .field, .search { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 0; }
+    }
+    @media (max-width: 430px) { .grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="katalog.html"><span class="brand-mark" aria-hidden="true">R</span> Ruang Rapi</a>
+      <a class="return" href="index.html"><span aria-hidden="true">←</span> Kembali ke CV</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="judul-katalog">
+      <div class="hero-copy">
+        <p class="hero-label">Perlengkapan rumah</p>
+        <h1 id="judul-katalog">Benda kecil, ruang lebih nyaman.</h1>
+        <p>Temukan dekorasi, peralatan dapur, dan furnitur. Tanyakan ketersediaannya lewat WhatsApp.</p>
+        <a class="button" href="#produk">Lihat katalog <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img class="hero-lamp" alt="" src="https://cdn.dummyjson.com/product-images/home-decoration/table-lamp/thumbnail.webp" fetchpriority="high">
+        <img class="hero-pot" alt="" src="https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/thumbnail.webp">
+      </div>
+    </section>
+    <section id="produk" aria-labelledby="judul-produk">
+      <div id="catalog">
+        <h2 id="judul-produk">Jelajahi produk</h2>
+        <p class="results-status">Menyiapkan katalog…</p>
+        <noscript>Aktifkan JavaScript untuk membuka katalog.</noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Katalog demo oleh Evan Adhimas · Digital Skill Fair 56.0</p>
+      <p>Data contoh <a href="https://dummyjson.com/docs/products">DummyJSON</a> · Harga estimasi</p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script>
+    (() => {
+      const mount = document.getElementById("catalog");
+      if (!window.React || !window.ReactDOM) {
+        mount.querySelector(".results-status").textContent = "Katalog belum bisa dibuka. Periksa koneksi, lalu muat ulang halaman.";
+        return;
+      }
+
+      const { createElement: h, useEffect, useRef, useState } = React;
+      const categories = {
+        "home-decoration": "Dekorasi",
+        "kitchen-accessories": "Dapur",
+        furniture: "Furnitur"
+      };
+      const categoryOptions = [["all", "Semua"], ...Object.entries(categories)];
+      const titles = {
+        "House Showpiece Plant": "Tanaman Hias",
+        "Plant Pot": "Pot Tanaman",
+        "Table Lamp": "Lampu Meja",
+        "Bamboo Spatula": "Spatula Bambu",
+        "Chopping Board": "Talenan",
+        "Carbon Steel Wok": "Wajan Baja Karbon",
+        "Bedside Table African Cherry": "Meja Samping Kayu Cherry",
+        "Family Tree Photo Frame": "Bingkai Foto Keluarga",
+        "Decoration Swing": "Ayunan Hias"
+      };
+      const featured = [47, 48, 13, 46, 53, 12, 45, 52, 44];
+      const visiblePerPage = 9;
+      const demoIdrPerDollar = 16_000;
+      const rupiah = new Intl.NumberFormat("id-ID", {
+        style: "currency", currency: "IDR", maximumFractionDigits: 0
+      });
+
+      function productName(product) {
+        return titles[product.title] || product.title;
+      }
+
+      async function getProducts(category, signal) {
+        const slugs = category === "all" ? Object.keys(categories) : [category];
+        const groups = await Promise.all(slugs.map(async (slug) => {
+          const params = new URLSearchParams({ limit: "0", select: "id,title,category,price,stock,thumbnail" });
+          const url = "https://dummyjson.com/products/category/" + encodeURIComponent(slug) + "?" + params;
+          const response = await fetch(url, { cache: "no-store", signal });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const body = await response.json();
+          if (!Array.isArray(body.products)) throw new Error("Respons produk tidak valid");
+          return body.products;
+        }));
+        const byId = new Map(groups.flat().map((product) => [product.id, product]));
+        const first = featured.filter(id => byId.has(id)).map(id => byId.get(id));
+        return first.concat([...byId.values()].filter(product => !featured.includes(product.id)));
+      }
+
+      function ProductCard({ product, onOrder }) {
+        const [imageFailed, setImageFailed] = useState(false);
+        const name = productName(product);
+        const inStock = product.stock > 0;
+        return h("article", { className: "card" },
+          h("div", { className: "product-photo" },
+            product.thumbnail && !imageFailed
+              ? h("img", { src: product.thumbnail, alt: name, loading: "lazy", onError: () => setImageFailed(true) })
+              : h("span", { className: "photo-missing" }, "Foto belum tersedia")),
+          h("div", { className: "card-body" },
+            h("p", { className: "category" }, categories[product.category]),
+            h("h3", null, name),
+            h("p", { className: "price" }, rupiah.format(product.price * demoIdrPerDollar)),
+            h("button", {
+              type: "button", className: "button", disabled: !inStock,
+              "aria-label": inStock ? "Pesan " + name + " lewat WhatsApp" : undefined,
+              onClick: () => onOrder(product)
+            }, inStock ? "Pesan via WhatsApp" : "Stok habis")));
+      }
+
+      function OrderDialog({ product, onClose }) {
+        const dialog = useRef(null);
+        const name = productName(product);
+        const message = "Halo Ruang Rapi, saya tertarik memesan " + name +
+          (name === product.title ? "" : " (" + product.title + ")") + ". Apakah masih tersedia?";
+        const destination = "https://wa.me/?text=" + encodeURIComponent(message);
+
+        useEffect(() => { dialog.current.showModal(); }, []);
+
+        return h("dialog", { ref: dialog, onClose, "aria-labelledby": "judul-pesan" },
+          h("h2", { id: "judul-pesan" }, "Pesan via WhatsApp"),
+          h("p", null, "Pilih penerima di WhatsApp. Ini katalog demo."),
+          h("p", { className: "message" }, message),
+          h("div", { className: "dialog-actions" },
+            h("a", { className: "button", href: destination, target: "_blank", rel: "noopener noreferrer" }, "Buka WhatsApp ↗"),
+            h("form", { method: "dialog" },
+              h("button", { type: "submit", className: "button secondary", autoFocus: true }, "Tutup"))));
+      }
+
+      function Catalog() {
+        const [category, setCategory] = useState("all");
+        const [query, setQuery] = useState("");
+        const [retry, setRetry] = useState(0);
+        const [displayLimit, setDisplayLimit] = useState(visiblePerPage);
+        const [result, setResult] = useState({ category: null, retry: -1, status: "loading", products: [] });
+        const [order, setOrder] = useState(null);
+        const search = useRef(null);
+
+        useEffect(() => {
+          const request = new AbortController();
+          const timeout = setTimeout(() => request.abort("timeout"), 12_000);
+          getProducts(category, request.signal)
+            .then(products => {
+              if (!request.signal.aborted) setResult({ category, retry, status: "success", products });
+            })
+            .catch(() => {
+              if (!request.signal.aborted || request.signal.reason === "timeout") {
+                setResult({ category, retry, status: "error", products: [] });
+              }
+            })
+            .finally(() => clearTimeout(timeout));
+          return () => {
+            clearTimeout(timeout);
+            request.abort();
+          };
+        }, [category, retry]);
+
+        const status = result.category === category && result.retry === retry ? result.status : "loading";
+        const needle = query.trim().toLocaleLowerCase("id");
+        const filtered = status === "success" ? result.products.filter(product =>
+          [productName(product), product.title, categories[product.category]]
+            .some(value => value?.toLocaleLowerCase("id").includes(needle))) : [];
+        const shown = filtered.slice(0, displayLimit);
+
+        function changeCategory(next) {
+          if (next !== category) setResult({ category: next, retry, status: "loading", products: [] });
+          setCategory(next);
+          setDisplayLimit(visiblePerPage);
+        }
+
+        function clearFilters() {
+          setQuery("");
+          changeCategory("all");
+          search.current.focus();
+        }
+
+        return h(React.Fragment, null,
+          h("div", { className: "section-top" },
+            h("h2", { id: "judul-produk" }, "Jelajahi produk"),
+            h("label", { className: "field" }, "Cari produk",
+              h("input", {
+                className: "search", type: "search", ref: search, placeholder: "Misalnya lampu atau talenan", value: query,
+                onChange: event => { setQuery(event.target.value); setDisplayLimit(visiblePerPage); }
+              }))),
+          h("fieldset", { className: "filters" },
+            h("legend", { className: "sr-only" }, "Kategori produk"),
+            categoryOptions.map(([slug, label]) => h("button", {
+              key: slug, type: "button", className: "chip", "aria-pressed": category === slug,
+              onClick: () => changeCategory(slug)
+            }, label))),
+          h("p", { className: "results-status", role: "status" },
+            status === "loading" ? "Memuat produk…" : status === "success" && filtered.length > 0
+              ? (shown.length === filtered.length ? filtered.length + " produk" : shown.length + " dari " + filtered.length + " produk")
+              : ""),
+          status === "error" && h("div", { className: "notice", role: "alert" },
+            h("strong", null, "Produk gagal dimuat"),
+            h("p", null, "Periksa koneksi internet dan coba lagi."),
+            h("button", { type: "button", className: "button secondary", onClick: () => setRetry(retry + 1) }, "Coba lagi")),
+          status === "success" && filtered.length === 0 && h("div", { className: "notice", role: "status" },
+            h("strong", null, "Produk tidak ditemukan"),
+            h("p", null, "Coba kata pencarian lain atau pilih kategori berbeda."),
+            h("button", { type: "button", className: "button secondary", onClick: clearFilters }, "Lihat semua produk")),
+          status === "success" && shown.length > 0 && h("div", { className: "grid" },
+            shown.map(product => h(ProductCard, { key: product.id, product, onOrder: setOrder }))),
+          shown.length < filtered.length && h("div", { className: "more" },
+            h("button", {
+              type: "button", className: "button secondary",
+              onClick: () => setDisplayLimit(displayLimit + visiblePerPage)
+            }, "Tampilkan lebih banyak")),
+          order && h(OrderDialog, { product: order, onClose: () => setOrder(null) }));
+      }
+
+      ReactDOM.createRoot(mount).render(h(Catalog));
+    })();
+  </script>
+</body>
+</html>
